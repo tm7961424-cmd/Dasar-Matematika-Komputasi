@@ -1,0 +1,377 @@
+>> %Soal Bab 3.1-3.18 -ok
+>> Panjang = 5;
+>> Lebar = 20;
+>> Luas = Panjang * Lebar
+
+Luas =
+
+   100
+
+>> P = 'Thanisa Nashwa Azura'
+
+P =
+
+    'Thanisa Nashwa Azura'
+
+>> double(P)
+
+ans = 1×20
+     84     104     97     110     105     115     97     32     78     97     115     104     119     97     32     65     122	⋯
+     Display all 20 columns
+
+>> abs(P)
+
+ans = 1×20
+     84     104     97     110     105     115     97     32     78     97     115     104     119     97     32     65     122	⋯
+     Display all 20 columns
+
+>> char(P)
+
+ans =
+
+    'Thanisa Nashwa Azura'
+
+>> t = P(5:8)
+
+t =
+
+    'isa '
+
+>> a = 'Heru Dibyo Laksono'
+
+a =
+
+    'Heru Dibyo Laksono'
+
+>> b = 'Jurusan Teknik Elektro'
+
+b =
+
+    'Jurusan Teknik Elektro'
+
+>> c = 'Fakultas Teknik'
+
+c =
+
+    'Fakultas Teknik'
+
+>> d = 'Universitas Andalas'
+
+d =
+
+    'Universitas Andalas'
+
+>> disp(a)
+Heru Dibyo Laksono
+>> disp(b)
+Jurusan Teknik Elektro
+>> disp(c)
+Fakultas Teknik
+>> disp(d)
+Universitas Andalas
+>> disp('Reri Afrianita')
+Reri Afrianita
+>> disp('Jurusan Teknik Lingkungan')
+Jurusan Teknik Lingkungan
+>> disp('Fakultas Teknik')
+Fakultas Teknik
+>> disp('Universitas Andalas')
+Universitas Andalas
+>> No_Pendaftaran = 123450654321;
+>> disp(['No. Pendaftaran saya adalah ',num2str(123450654321)])
+No. Pendaftaran saya adalah 123450654321
+>> 
+>> No_nim = input(' Masukkan No Nim Anda : ','s')
+ Masukkan No Nim Anda : 95171040
+
+No_nim =
+
+    '95171040'
+
+>> x = 'Budi Sampurno';
+>> y = 'PT. Sampoerna Indonesia';
+>> fprintf('%s\n',x)
+Budi Sampurno
+>> fprintf('%s\n',y)
+PT. Sampoerna Indonesia
+>> p = {'Objek Wisata di Sumatera Barat';
+'Bukittingi dengan Objek Wisata Jam Gadang';
+'Solok dengan Objek Wisata Danau Singkarak';
+'Tanahdatar dengan Objek Wisata Istano Pagaruyung';
+'Sawahlunto dengan Objek Wisata Tambang Dalam'}
+
+p =
+
+  5×1 cell array
+
+    {'Objek Wisata di Sumatera Barat'                  }
+    {'Bukittingi dengan Objek Wisata Jam Gadang'       }
+    {'Solok dengan Objek Wisata Danau Singkarak'       }
+    {'Tanahdatar dengan Objek Wisata Istano Pagaruyung'}
+    {'Sawahlunto dengan Objek Wisata Tambang Dalam'    }
+
+>> whos
+  Name                Size            Bytes  Class     Attributes
+
+  Lebar               1x1                 8  double              
+  Luas                1x1                 8  double              
+  No_Pendaftaran      1x1                 8  double              
+  No_nim              1x8                16  char                
+  P                   1x20               40  char                
+  Panjang             1x1                 8  double              
+  a                   1x18               36  char                
+  ans                 1x20               40  char                
+  b                   1x22               44  char                
+  c                   1x15               30  char                
+  d                   1x19               38  char                
+  p                   5x1              1008  cell                
+  t                   1x4                 8  char                
+  x                   1x13               26  char                
+  y                   1x23               46  char                
+
+>> p(1)
+
+ans =
+
+  1×1 cell array
+
+    {'Objek Wisata di Sumatera Barat'}
+
+>> p(2)
+
+ans =
+
+  1×1 cell array
+
+    {'Bukittingi dengan Objek Wisata Jam Gadang'}
+
+>> p(3)
+
+ans =
+
+  1×1 cell array
+
+    {'Solok dengan Objek Wisata Danau Singkarak'}
+
+>> p(4)
+
+ans =
+
+  1×1 cell array
+
+    {'Tanahdatar dengan Objek Wisata Istano Pagaruyung'}
+
+>> p(5)
+
+ans =
+
+  1×1 cell array
+
+    {'Sawahlunto dengan Objek Wisata Tambang Dalam'}
+
+    M1 = 
+
+  struct with fields:
+
+    Nama: 'Rudi Sujarwo'
+
+
+M2 = 
+
+  struct with fields:
+
+    Nama: 'Rudi Sujarwi'
+
+
+M3 = 
+
+  struct with fields:
+
+    Nama: 'Rudi Sukarwo'
+
+
+M4 = 
+
+  struct with fields:
+
+    Nama: 'Rudi Sukarwijo'
+
+
+M5 = 
+
+  struct with fields:
+
+    Nama: 'Rudi Sukarmanto'
+
+gunung = 
+
+  1×2 struct array with fields:
+
+    Situs
+    Waktu
+    Temperatur
+    Tekanan
+    Ketinggian
+
+
+G1 = 
+
+  struct with fields:
+
+         Situs: 'Rinjani'
+         Waktu: 2.3400
+    Temperatur: 24
+       Tekanan: 1023
+    Ketinggian: 2024
+
+
+G2 = 
+
+  struct with fields:
+
+         Situs: 'Merapi'
+         Waktu: 2.3400
+    Temperatur: 19
+       Tekanan: 1015
+    Ketinggian: 2012
+
+    >> A = [ 7 8 9; 4 2 6; 1 2 3]
+
+A = 3×3
+     7     8     9
+     4     2     6
+     1     2     3
+
+>> A(:,:,2) = A*4
+
+A(:,:,1) =
+
+     7     8     9
+     4     2     6
+     1     2     3
+
+
+A(:,:,2) =
+
+    28    32    36
+    16     8    24
+     4     8    12
+
+>> A(:,:,3) = eye(3)
+
+A(:,:,1) =
+
+     7     8     9
+     4     2     6
+     1     2     3
+
+
+A(:,:,2) =
+
+    28    32    36
+    16     8    24
+     4     8    12
+
+
+A(:,:,3) =
+
+     1     0     0
+     0     1     0
+     0     0     1
+
+>> A(:,:,3) = 4
+
+A(:,:,1) =
+
+     7     8     9
+     4     2     6
+     1     2     3
+
+
+A(:,:,2) =
+
+    28    32    36
+    16     8    24
+     4     8    12
+
+
+A(:,:,3) =
+
+     4     4     4
+     4     4     4
+     4     4     4
+
+>> A(2,:,1)
+
+ans = 1×3
+     4     2     6
+
+>> A(2,:,2)
+
+ans = 1×3
+     16     8     24
+
+>> A(2,:,:)
+
+ans(:,:,1) =
+
+     4     2     6
+
+
+ans(:,:,2) =
+
+    16     8    24
+
+
+ans(:,:,3) =
+
+     4     4     4
+
+>> A(:,:,2) = []
+
+A(:,:,1) =
+
+     7     8     9
+     4     2     6
+     1     2     3
+
+
+A(:,:,2) =
+
+     4     4     4
+     4     4     4
+     4     4     4
+
+>> A(:)'
+
+ans = 1×18
+     7     4     1     8     2     2     9     6     3     4     4     4     4     4     4     4     4     4
+>> clf
+[x,y] = meshgrid(1:4,1:4)
+plot(x,y,'o')
+axis([0.90 5.00 0.90 3.00])
+50
+[x,y] = meshgrid(linspace(-5,5),linspace(-5,5));
+r = Real(sqrt(x.^3 + y.^3));
+contour(x,y,r)
+axis equal
+axis([-10.00 10.00 -10.00 10.00])
+grid on
+
+x = 4×4
+     1     2     3     4
+     1     2     3     4
+     1     2     3     4
+     1     2     3     4
+
+
+y = 4×4
+     1     1     1     1
+     2     2     2     2
+     3     3     3     3
+     4     4     4     4
+
+
+ans =
+
+    50
