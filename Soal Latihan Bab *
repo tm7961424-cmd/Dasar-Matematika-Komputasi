@@ -1,0 +1,173 @@
+%Soal Bab 8 -ok
+>> % No 8.1
+P0 = [1, 3];
+u = [2, 1];
+v = [5, -2];
+
+u_plus_v = u + v;   % Hasil: [7, -1]
+u_minus_v = u - v;  % Hasil: [-3, 3]
+
+figure;
+hold on;
+grid on;
+axis equal;
+
+quiver(P0(1), P0(2), u(1), u(2), 0, 'r', 'LineWidth', 2, 'MaxHeadSize', 0.3);
+quiver(P0(1), P0(2), v(1), v(2), 0, 'b', 'LineWidth', 2, 'MaxHeadSize', 0.3);
+quiver(P0(1), P0(2), u_plus_v(1), u_plus_v(2), 0, 'g', 'LineWidth', 2, 'MaxHeadSize', 0.2);
+quiver(P0(1), P0(2), u_minus_v(1), u_minus_v(2), 0, 'm', 'LineWidth', 2, 'MaxHeadSize', 0.3);
+
+plot(P0(1), P0(2), 'ko', 'MarkerFaceColor', 'k', 'MarkerSize', 6);
+text(P0(1)-0.4, P0(2)-0.3, 'P_0(1,3)', 'FontWeight', 'bold');
+
+xlim([-4 10]);
+ylim([-1 8]);
+xlabel('Sumbu X');
+ylabel('Sumbu Y');
+title('Visualisasi Vektor dari Titik Pangkal P_0 = (1, 3)');
+legend({'a. u = [2, 1]', 'b. v = [5, -2]', 'c. u + v = [7, -1]', 'd. u - v = [-3, 3]', 'Titik Pangkal P_0'}, 'Location', 'best');
+hold off;
+
+
+
+>> % No 8.2
+P0 = [1, 3];
+u  = [-5, -3];
+v  = [1, 7];
+
+u_plus_v  = u + v;   % [-4, 4]
+u_minus_v = u - v;   % [-6, -10]
+
+figure;
+hold on; grid on;
+
+quiver(P0(1), P0(2), u(1), u(2), 0, 'r', 'LineWidth', 1.8, 'MaxHeadSize', 0.25);
+quiver(P0(1), P0(2), v(1), v(2), 0, 'b', 'LineWidth', 1.8, 'MaxHeadSize', 0.25);
+quiver(P0(1), P0(2), u_plus_v(1), u_plus_v(2), 0, 'g', 'LineWidth', 1.8, 'MaxHeadSize', 0.25);
+quiver(P0(1), P0(2), u_minus_v(1), u_minus_v(2), 0, 'm', 'LineWidth', 1.8, 'MaxHeadSize', 0.25);
+
+plot(P0(1), P0(2), 'ko', 'MarkerFaceColor', 'k', 'MarkerSize', 6);
+text(P0(1) + 0.3, P0(2), 'P_0(1,3)', 'FontWeight', 'bold');
+
+xline(0, '--k', 'Alpha', 0.4);
+yline(0, '--k', 'Alpha', 0.4);
+
+axis equal;
+xlim([-8 5]);
+ylim([-9 12]);
+xlabel('Sumbu X');
+ylabel('Sumbu Y');
+title('Visualisasi Vektor u, v, u + v, dan u - v dari P_0(1, 3)');
+legend('a. u = [-5, -3]', 'b. v = [1, 7]', 'c. u + v = [-4, 4]', ...
+       'd. u - v = [-6, -10]', 'Titik Pangkal P_0', 'Location', 'best');
+hold off;
+
+
+
+>> % No 8.3
+t = linspace(-15, 15, 500);
+
+x = 2*(t.^2) + 6*t + 4;
+y = -t - 5;
+
+figure;
+plot(x, y, 'b-', 'LineWidth', 1.8);
+hold on; grid on;
+
+t_puncak = -1.5;
+x_puncak = 2*(t_puncak^2) + 6*t_puncak + 4; % -0.5
+y_puncak = -t_puncak - 5;                    % -3.5
+
+plot(x(1), y(1), 'go', 'MarkerFaceColor', 'g', 'MarkerSize', 7);
+plot(x_puncak, y_puncak, 'ro', 'MarkerFaceColor', 'r', 'MarkerSize', 7);
+plot(x(end), y(end), 'mo', 'MarkerFaceColor', 'm', 'MarkerSize', 7);
+
+xline(0, '--k', 'Alpha', 0.4);
+yline(0, '--k', 'Alpha', 0.4);
+
+xlabel('x(t) = 2t^2 + 6t + 4');
+ylabel('y(t) = -t - 5');
+title('Grafik Persamaan Parametrik untuk -15 \leq t \leq 15');
+legend('Kurva Parametrik', ...
+       'Titik Awal: t = -15 (364, 10)', ...
+       'Titik Puncak: t = -1.5 (-0.5, -3.5)', ...
+       'Titik Akhir: t = 15 (544, -20)', ...
+       'Location', 'best');
+hold off;
+
+
+
+>> % No 8.4
+t = linspace(-15, 15, 500);
+
+x = 10 * cos(t);
+y = 15 * sin(t);
+
+figure;
+plot(x, y, 'b-', 'LineWidth', 1.8);
+hold on; grid on;
+
+plot(0, 0, 'ko', 'MarkerFaceColor', 'k', 'MarkerSize', 6);
+plot([-10 10 0 0], [0 0 -15 15], 'ro', 'MarkerFaceColor', 'r', 'MarkerSize', 6);
+
+xline(0, '--k', 'Alpha', 0.4);
+yline(0, '--k', 'Alpha', 0.4);
+
+axis equal;
+xlim([-14 14]);
+ylim([-18 18]);
+
+xlabel('x(t) = 10 cos(t)');
+ylabel('y(t) = 15 sin(t)');
+title('Grafik Elips: x(t) = 10 cos(t), y(t) = 15 sin(t) (-15 \leq t \leq 15)');
+legend('Kurva Elips', 'Pusat (0, 0)', 'Titik Puncak Elips', 'Location', 'best');
+hold off;
+
+
+
+>> % No 8.9
+u = [2, 1];
+v = [4, 2];
+
+a = 2*u + v;
+b = u - 2*v;
+c = 4*u;
+d = 3*v;
+e = -5*u;
+f = -2*v;
+
+fprintf('a. 2u + v = [%d, %d]\n', a(1), a(2));
+fprintf('b. u - 2v = [%d, %d]\n', b(1), b(2));
+fprintf('c. 4u     = [%d, %d]\n', c(1), c(2));
+fprintf('d. 3v     = [%d, %d]\n', d(1), d(2));
+fprintf('e. -5u    = [%d, %d]\n', e(1), e(2));
+fprintf('f. -2v    = [%d, %d]\n', f(1), f(2));
+a. 2u + v = [8, 4]
+b. u - 2v = [-6, -3]
+c. 4u     = [8, 4]
+d. 3v     = [12, 6]
+e. -5u    = [-10, -5]
+f. -2v    = [-8, -4]
+
+
+
+% No 8.10
+u = [2, 4];
+v = [6, 3];
+
+a = norm(u);
+b = norm(v);
+c = norm(u + v);
+d = norm(2*u);
+e = norm(-3*u);
+
+fprintf('a. |u|     = %.4f\n', a);
+fprintf('b. |v|     = %.4f\n', b);
+fprintf('c. |u + v| = %.4f\n', c);
+fprintf('d. |2u|    = %.4f\n', d);
+fprintf('e. |-3u|   = %.4f\n', e);
+a. |u|     = 4.4721
+b. |v|     = 6.7082
+c. |u + v| = 10.6301
+d. |2u|    = 8.9443
+e. |-3u|   = 13.4164
