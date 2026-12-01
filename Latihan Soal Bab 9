@@ -1,0 +1,55 @@
+%Soal Bab 9 -ok
+>>% No 9.1
+P0 = [2, 6, 2];
+P1 = [1, 5, 2];
+
+figure;
+hold on;
+grid on;
+
+plot3(P0(1), P0(2), P0(3), 'ro', 'MarkerSize', 10, 'MarkerFaceColor', 'r');
+plot3(P1(1), P1(2), P1(3), 'bo', 'MarkerSize', 10, 'MarkerFaceColor', 'b');
+
+text(P0(1) + 0.1, P0(2) + 0.1, P0(3), 'P_0 (2, 6, 2)', 'FontWeight', 'bold', 'Color', 'r');
+text(P1(1) + 0.1, P1(2) + 0.1, P1(3), 'P_1 (1, 5, 2)', 'FontWeight', 'bold', 'Color', 'b');
+
+view(3);
+xlim([0 4]);
+ylim([0 8]);
+zlim([0 4]);
+xlabel('Sumbu X');
+ylabel('Sumbu Y');
+zlabel('Sumbu Z');
+title('Visualisasi Titik 3D: P_0(2, 6, 2) dan P_1(1, 5, 2)');
+legend('P_0 (2, 6, 2)', 'P_1 (1, 5, 2)', 'Location', 'best');
+hold off;
+
+
+
+>> % No 9.2
+X = [0 3.5];
+Y = [0 6];
+Z = [0 6];
+label_titik = {'P_0 (2,3,1)', 'P_1 (1,4,2)', 'P_2 (1,1,3)', 'P_3 (2,1,5)', 'P_4 (1,5,2)'};
+
+figure;
+hold on;
+grid on;
+
+plot3(X, Y, Z, 'ro', 'MarkerSize', 9, 'MarkerFaceColor', 'r');
+
+for i = 1:length(X)
+    text(X(i) + 0.08, Y(i) + 0.08, Z(i) + 0.1, label_titik{i}, ...
+        'FontWeight', 'bold', 'FontSize', 10, 'Color', 'b');
+end
+
+view(3);
+xlim([0 3.5]);
+ylim([0 6]);
+zlim([0 6]);
+xlabel('Sumbu X');
+ylabel('Sumbu Y');
+zlabel('Sumbu Z');
+title('Visualisasi Titik 3D: P_0 s/d P_4');
+hold off;
+
