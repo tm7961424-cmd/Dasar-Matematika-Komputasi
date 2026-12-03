@@ -1,0 +1,232 @@
+>> % Soal Latihan Bab 10
+>> % No 10.1
+>> x = linspace(-5, 5, 100);
+   y = linspace(-pi, pi, 100);
+   [X, Y] = meshgrid(x, y);
+   Z = 2 * X .* cos(2 * Y);
+   figure;
+   surf(X, Y, Z);
+   title('Grafik Persamaan (10.72): f(x, y) = 2x cos(2y)');
+   xlabel('Sumbu X');
+   ylabel('Sumbu Y');
+   zlabel('f(x, y)');
+   colorbar;        
+   shading interp;  
+   grid on;
+
+>> % No 10.2
+  syms x h;
+  f1 = sin(2*x)/2*x
+  f2 = (cos(2*x + h) - cos(2*x))/h
+  disp('Hasil Limit')
+  f1_a = limit(f1)
+  f2_a = limit(f2, h, 0)
+ 
+  f1 =
+ 
+  (x*sin(2*x))/2
+ 
+ 
+  f2 =
+ 
+  (cos(h + 2*x) - cos(2*x))/h
+ 
+  Hasil Limit
+ 
+  f1_a =
+ 
+  0
+ 
+ 
+  f2_a =
+ 
+  -sin(2*x)
+
+>> % No 10.4
+>> syms t;
+   f1 = cos(4*t)
+   f1_a = diff(f1,3)
+   f1_b = diff(f1,4)
+   f1_c = diff(f1,7)
+   f1_d = diff(f1,12)
+   f1_e = diff(f1,15)
+ 
+   f1 =
+ 
+   cos(4*t)
+ 
+ 
+   f1_a =
+ 
+   64*sin(4*t)
+ 
+ 
+   f1_b =
+ 
+   256*cos(4*t)
+ 
+ 
+   f1_c =
+ 
+   16384*sin(4*t)
+ 
+ 
+   f1_d =
+ 
+   16777216*cos(4*t)
+ 
+ 
+   f1_e =
+ 
+   1073741824*sin(4*t)
+
+>> % No 10.5
+>> syms z x y;
+   z = (y^2)* cos(y*(x^2))
+   z_x = diff(z,x)
+   z_y = diff(z,y)
+ 
+   z =
+ 
+   y^2*cos(x^2*y)
+ 
+ 
+   z_x =
+ 
+   -2*x*y^3*sin(x^2*y)
+ 
+ 
+   z_y =
+ 
+   2*y*cos(x^2*y) - x^2*y^2*sin(x^2*y)
+
+>> % No 10.6
+>> syms x y;
+   f = (x*exp(y))-sin(y/x) + (y^3)*x^2
+   fxx = diff(f,x,2)
+   fyy = diff(f,y,2)
+   fx = diff(f,x);
+   fxy = diff(fx,y)
+   fy = diff(f,y);
+   fyx = diff(fy,x)
+ 
+   f =
+ 
+   x^2*y^3 - sin(y/x) + x*exp(y)
+ 
+ 
+   fxx =
+ 
+   2*y^3 + (y^2*sin(y/x))/x^4 - (2*y*cos(y/x))/x^3
+ 
+ 
+   fyy =
+ 
+   sin(y/x)/x^2 + 6*x^2*y + x*exp(y)
+ 
+ 
+   fxy =
+ 
+   exp(y) + cos(y/x)/x^2 + 6*x*y^2 - (y*sin(y/x))/x^3
+ 
+ 
+   fyx =
+ 
+   exp(y) + cos(y/x)/x^2 + 6*x*y^2 - (y*sin(y/x))/x^3
+
+>> % No 10.7
+>> syms x y z;
+   f = (z*y) + (4*x*z) + (5*z*y)
+   fy = diff(f,x)
+   fx = diff(f,y)
+   fz = diff(f,z);
+ 
+   f =
+ 
+   4*x*z + 6*y*z
+ 
+ 
+   fy =
+ 
+   4*z
+ 
+ 
+   fx =
+ 
+   6*z
+
+>> % No 10.8    
+>> syms x y z
+   f = 2*x*y*sin(z) + 3*z*sin(x)*cos(x);
+   p = gradient(f, [x, y, z])
+ 
+   p =
+ 
+   3*z*cos(x)^2 - 3*z*sin(x)^2 + 2*y*sin(z)
+                                 2*x*sin(z)
+             3*cos(x)*sin(x) + 2*x*y*cos(z)
+
+>> % No 10.9
+>> syms x y
+   f = -(cos(4*x) + sin(4*y))^3;
+   g = gradient(f, [x, y])
+   [X, Y] = meshgrid(-1:.1:1,-1:.1:1);
+   G1 = subs(g(1), [x y], {X,Y});
+   G2 = subs(g(2), [x y], {X,Y});
+   quiver(X, Y, G1, G2)
+ 
+   g =
+ 
+   12*sin(4*x)*(cos(4*x) + sin(4*y))^2
+   -12*cos(4*y)*(cos(4*x) + sin(4*y))^2
+
+>> % No 10.10
+>> syms u v x y z;
+   f1 = u^2;
+   u1 = sin(v);
+   v1 = 4*x^2;
+   fu = diff(f1,u);
+   uv = diff(u1,v);
+   vx = diff(v1,x);
+   f1 = subs(fu,u1);
+   f2 = subs(f1,v1);
+   f3 = subs(uv,v1);
+   f4 = vx;
+   dy_dx = f2*f3*f4
+ 
+   dy_dx =
+ 
+   16*x*cos(4*x^2)*sin(4*x^2)
+
+>> No 10.11
+>> [x, y] = meshgrid(-2:0.1:2, -2:0.1:2);
+   z = y.^3 - 3.*y.*(x.^2);
+   figure
+   surf(x, y, z)
+   shading interp 
+   title('Grafik f(x, y) = y^3 - 3yx^2')
+   xlabel('Sumbu x')
+   ylabel('Sumbu y')
+   zlabel('f(x, y)')
+   colorbar
+
+>> No 10.12
+>> v = [4 3 1 2 5 8 9 7];
+   [nilai_maks, posisi_maks] = max(v)
+   [nilai_min, posisi_min] = min(v)
+
+nilai_maks =
+
+     9
+
+posisi_maks =
+
+     7
+
+nilai_min =
+
+     1
+
+posisi_min =
+
+     3
